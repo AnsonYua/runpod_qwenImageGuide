@@ -1,0 +1,124 @@
+{
+  "input": {
+    "workflow": {
+      "3": {
+        "inputs": {
+          "seed": 12345,
+          "steps": 40,
+          "cfg": 4,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "denoise": 1,
+          "model": [
+            "77",
+            0
+          ],
+          "positive": [
+            "6",
+            0
+          ],
+          "negative": [
+            "7",
+            0
+          ],
+          "latent_image": [
+            "58",
+            0
+          ]
+        },
+        "class_type": "KSampler"
+      },
+      "6": {
+        "inputs": {
+          "text": "a cinematic portrait at blue hour with reflective water and soft film lighting",
+          "clip": [
+            "76",
+            0
+          ]
+        },
+        "class_type": "CLIPTextEncode"
+      },
+      "7": {
+        "inputs": {
+          "text": "blurry, distorted anatomy, duplicate subjects, extra limbs, collage, text, watermark",
+          "clip": [
+            "76",
+            0
+          ]
+        },
+        "class_type": "CLIPTextEncode"
+      },
+      "8": {
+        "inputs": {
+          "samples": [
+            "3",
+            0
+          ],
+          "vae": [
+            "39",
+            0
+          ]
+        },
+        "class_type": "VAEDecode"
+      },
+      "39": {
+        "inputs": {
+          "vae_name": "qwen_image_vae.safetensors"
+        },
+        "class_type": "VAELoader"
+      },
+      "58": {
+        "inputs": {
+          "width": 1024,
+          "height": 1024,
+          "batch_size": 1
+        },
+        "class_type": "EmptySD3LatentImage"
+      },
+      "60": {
+        "inputs": {
+          "filename_prefix": "writing-text2img",
+          "images": [
+            "8",
+            0
+          ]
+        },
+        "class_type": "SaveImage"
+      },
+      "66": {
+        "inputs": {
+          "shift": 3,
+          "model": [
+            "75",
+            0
+          ]
+        },
+        "class_type": "ModelSamplingAuraFlow"
+      },
+      "75": {
+        "inputs": {
+          "unet_name": "qwen-image-2512-Q4_K_M.gguf"
+        },
+        "class_type": "UnetLoaderGGUF"
+      },
+      "76": {
+        "inputs": {
+          "clip_name1": "Qwen2.5-VL-7B-Instruct-UD-Q4_K_XL.gguf",
+          "clip_name2": "none",
+          "type": "qwen_image"
+        },
+        "class_type": "CLIPLoaderGGUF"
+      },
+      "77": {
+        "inputs": {
+          "strength": 1,
+          "model": [
+            "66",
+            0
+          ]
+        },
+        "class_type": "CFGNorm"
+      }
+    }
+  }
+}

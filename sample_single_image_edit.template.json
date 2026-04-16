@@ -1,0 +1,186 @@
+{
+  "input": {
+    "images": [
+      {
+        "name": "input.png",
+        "image": "PUT_BASE64_INPUT_IMAGE_HERE"
+      }
+    ],
+    "workflow": {
+      "1": {
+        "inputs": {
+          "clip_name": "Qwen2.5-VL-7B-Instruct-UD-Q4_K_XL.gguf",
+          "type": "qwen_image"
+        },
+        "class_type": "CLIPLoaderGGUF"
+      },
+      "2": {
+        "inputs": {
+          "shift": 3.1,
+          "model": [
+            "4",
+            0
+          ]
+        },
+        "class_type": "ModelSamplingAuraFlow"
+      },
+      "3": {
+        "inputs": {
+          "vae_name": "qwen_image_vae.safetensors"
+        },
+        "class_type": "VAELoader"
+      },
+      "4": {
+        "inputs": {
+          "unet_name": "qwen-image-edit-2511-Q4_K_M.gguf"
+        },
+        "class_type": "UnetLoaderGGUF"
+      },
+      "5": {
+        "inputs": {
+          "conditioning": [
+            "9",
+            0
+          ],
+          "reference_latents_method": "index_timestep_zero"
+        },
+        "class_type": "FluxKontextMultiReferenceLatentMethod"
+      },
+      "6": {
+        "inputs": {
+          "conditioning": [
+            "13",
+            0
+          ],
+          "reference_latents_method": "index_timestep_zero"
+        },
+        "class_type": "FluxKontextMultiReferenceLatentMethod"
+      },
+      "7": {
+        "inputs": {
+          "strength": 1,
+          "model": [
+            "2",
+            0
+          ]
+        },
+        "class_type": "CFGNorm"
+      },
+      "9": {
+        "inputs": {
+          "clip": [
+            "1",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "image1": [
+            "101",
+            0
+          ],
+          "prompt": "blurry, distorted anatomy, duplicate subjects, extra limbs, collage, text, watermark"
+        },
+        "class_type": "TextEncodeQwenImageEditPlus"
+      },
+      "12": {
+        "inputs": {
+          "samples": [
+            "15",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        },
+        "class_type": "VAEDecode"
+      },
+      "13": {
+        "inputs": {
+          "clip": [
+            "1",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "image1": [
+            "16",
+            0
+          ],
+          "prompt": "make the portrait cinematic, elegant, and natural with soft sunset lighting and refined skin tones"
+        },
+        "class_type": "TextEncodeQwenImageEditPlus"
+      },
+      "14": {
+        "inputs": {
+          "pixels": [
+            "16",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        },
+        "class_type": "VAEEncode"
+      },
+      "15": {
+        "inputs": {
+          "seed": 12345,
+          "steps": 20,
+          "cfg": 4,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "denoise": 1,
+          "model": [
+            "7",
+            0
+          ],
+          "positive": [
+            "6",
+            0
+          ],
+          "negative": [
+            "5",
+            0
+          ],
+          "latent_image": [
+            "14",
+            0
+          ]
+        },
+        "class_type": "KSampler"
+      },
+      "16": {
+        "inputs": {
+          "image": [
+            "101",
+            0
+          ]
+        },
+        "class_type": "FluxKontextImageScale"
+      },
+      "24": {
+        "inputs": {
+          "filename_prefix": "QwenImageEdit",
+          "images": [
+            "12",
+            0
+          ]
+        },
+        "class_type": "SaveImage"
+      },
+      "101": {
+        "inputs": {
+          "image": "input.png",
+          "upload": "image"
+        },
+        "class_type": "LoadImage"
+      }
+    }
+  }
+}
